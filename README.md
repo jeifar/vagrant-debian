@@ -9,7 +9,9 @@ I really didn't like the way that some vagrantboxes are built and some others do
 
 ## Usage
 
-Just run the commands on the makefile
+### Info
+
+Just run the commands on the makefile:
 
 ```shell
 $ make
@@ -18,7 +20,18 @@ The following commands are available:
  - mkiso        : Creates the cloud config ISO from the user-data and meta-data provided
  - build        : Builds the Debian VagrantBox image
  - clean        : Cleans all the outputs including the Cloud Config ISO and the VagrantBox
- ```
+```
+
+### Check Requirements
+
+```shell
+$ make check
+Checking dependencies are installed..
+All dependencies found!
+Formatting HCL files..
+Pulling the required modules..
+All set!
+```
 
 ### Building
 
@@ -58,4 +71,19 @@ $ vagrant box add debian debian-arm64.box
 $ vagrant box list
 debian                 (libvirt, 0, (arm64))
 ```
+
+---
+
+## Packer Variables
+
+| Name | Description | Type | Default | Required |
+| ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_cpus"></a> [cpus](#input\_cpus) | Number of virtual CPUs assigned to the VM. | `number` | `1` | no |
+| <a name="input_disk_size"></a> [disk\_size](#input\_disk\_size) | Size of the VM disk image. | `string` | `"10G"` | no |
+| <a name="input_http_dir"></a> [http\_dir](#input\_http\_dir) | Directory where the Cloud Init files (and ISO) are hosted. | `string` | `"http"` | no |
+| <a name="input_memory"></a> [memory](#input\_memory) | Amount of RAM allocated to the VM in megabytes. | `number` | `512` | no |
+| <a name="input_password"></a> [password](#input\_password) | Password for the default VM user. | `string` | `"vagrant"` | no |
+| <a name="input_source_iso"></a> [source\_iso](#input\_source\_iso) | URL of the Debian cloud image used as the build source. | `string` | `"https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-arm64.qcow2"` | no |
+| <a name="input_username"></a> [username](#input\_username) | Default username created for the VM. | `string` | `"vagrant"` | no |
+| <a name="input_vm_name"></a> [vm\_name](#input\_vm\_name) | Name of the virtual machine image to build. | `string` | `"debian"` | no |
 

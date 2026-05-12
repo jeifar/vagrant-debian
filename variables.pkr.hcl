@@ -1,44 +1,47 @@
 variable "vm_name" {
-  type    = string
-  default = "debian"
+  description = "Name of the virtual machine image to build."
+  type        = string
+  default     = "debian"
 }
 
 variable "source_iso" {
-  type    = string
-  default = "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-arm64.qcow2"
+  description = "URL of the Debian cloud image used as the build source."
+  type        = string
+  default     = "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-arm64.qcow2"
 }
 
 variable "disk_size" {
-  type    = string
-  default = "10G"
+  description = "Size of the VM disk image."
+  type        = string
+  default     = "10G"
 }
 
 variable "cpus" {
-  type    = number
-  default = 1
+  description = "Number of virtual CPUs assigned to the VM."
+  type        = number
+  default     = 1
 }
 
 variable "memory" {
-  type    = number
-  default = 512
+  description = "Amount of RAM allocated to the VM in megabytes."
+  type        = number
+  default     = 512
 }
 
 variable "username" {
-  type    = string
-  default = "vagrant"
+  description = "Default username created for the VM."
+  type        = string
+  default     = "vagrant"
 }
 
 variable "password" {
-  type    = string
-  default = "vagrant"
-}
-
-variable "output_dir" {
-  type    = string
-  default = "output"
+  description = "Password for the default VM user."
+  type        = string
+  default     = "vagrant"
 }
 
 variable "http_dir" {
-  type    = string
-  default = "http"
+  description = "Directory where the Cloud Init files (and ISO) are hosted."
+  type        = string
+  default     = "http"
 }

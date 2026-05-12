@@ -44,6 +44,8 @@ check: check-platform check-binaries
 	@echo "Pulling the required modules.."
 	@$(PACKER_BIN) init .
 
+	@echo "All set!"
+
 all: check mkiso build clean
 
 mkiso: check-mkiso-bin
