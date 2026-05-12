@@ -1,0 +1,54 @@
+- name: Build Debian Vagrant Box
+  connection: local
+  hosts: 127.0.0.1
+  remote_user: root
+  become: true
+  vars:
+    system_locale: en_US.UTF-8
+  tasks:
+    - name: Remove dpkg lockfile
+      file:
+        path: /var/lib/dpkg/lock
+        state: absent
+    - name: Install packages
+      apt:
+        name:
+          - locales
+          - locales-all
+          - net-tools
+          - vim
+          - traceroute
+          - telnet
+          - curl
+          - procps
+          - sudo
+    - name: "Ensure the {{ system_locale }} locale exists"
+      locale_gen:
+        name: "{{ system_locale }}"
+        state: present
+    - name: Set system locale
+      command:
+        cmd: "localectl set-locale LANG={{ system_locale }}"
+      register: locale_result
+    - name: Configure /etc/default/locale
+      copy:
+        dest: /etc/default/locale
+        mode: '0644'
+        content: |
+          LANG={{ system_locale }}
+          LANGUAGE={{ system_locale }}
+          LC_ALL={{ system_locale }}
+    - name: Enable SSH service
+      service:
+        name: ssh
+        state: started
+        enabled: yes
+    - name: Clean APT
+      apt:
+        clean: yes
+        purge: yes
+        autoremove: yes
+    - name: Remove APT Lists directory
+      file:
+        path: /var/lib/apt/lists
+        state: absent
